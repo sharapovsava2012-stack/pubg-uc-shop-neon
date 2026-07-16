@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON UC — Пополнение PUBG MOBILE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+  :root{
+    --pink:#ff2ea6;
+    --purple:#8a3ffb;
+    --blue:#33c7ff;
+    --bg:#050208;
+    --panel:#0b0616;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  button, a{ -webkit-tap-highlight-color:transparent; outline:none; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(138,63,251,0.18), transparent 55%),
+      radial-gradient(ellipse at 85% 20%, rgba(255,46,166,0.14), transparent 50%),
+      var(--bg);
+    color:#eae4ff;
+    font-family:'Rajdhani', sans-serif;
+    overflow-x:hidden;
+  }
+
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(138,63,251,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(138,63,251,0.06) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 70%);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(5,2,8,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(138,63,251,0.25);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:'Orbitron', sans-serif;
+    font-weight:900; font-size:20px; letter-spacing:1px;
+    color:#fff;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo span{
+    background:linear-gradient(90deg, var(--pink), var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .logo-mark{
+    width:30px; height:30px;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+    box-shadow:0 0 14px rgba(158,60,255,0.7);
+  }
+  .nav-links{ display:flex; gap:36px; font-weight:600; font-size:15px; letter-spacing:0.5px; }
+  .nav-links a{ color:#c9bce8; transition:color .2s; }
+  .nav-links a:hover{ color:#fff; }
+  .nav-cta{
+    font-family:'Orbitron', sans-serif;
+    font-size:12px; font-weight:700; letter-spacing:1px;
+    color:#fff; padding:10px 20px;
+    background:linear-gradient(90deg, var(--pink), var(--purple));
+    clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);
+  }
+  .burger{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:90px 0 70px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-tag{
+    display:inline-block;
+    font-family:'Orbitron', sans-serif;
+    font-size:11px; font-weight:700; letter-spacing:3px;
+    color:#ffb1e6;
+    padding:6px 16px;
+    border:1px solid rgba(255,46,166,0.5);
+    clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 100%);
+    margin-bottom:26px;
+    text-transform:uppercase;
+  }
+  .hero h1{
+    font-family:'Orbitron', sans-serif;
+    font-weight:900;
+    font-size:clamp(34px, 6vw, 64px);
+    line-height:1.1;
+    letter-spacing:1px;
+    color:#fff;
+    text-shadow:0 0 30px rgba(178,60,255,0.55);
+  }
+  .hero h1 .grad{
+    background:linear-gradient(90deg, var(--pink), var(--purple) 50%, var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{
+    max-width:560px; margin:22px auto 34px;
+    font-size:18px; color:#b7a9dc; font-weight:500;
+  }
+  .hero-btns{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary{
+    font-family:'Orbitron', sans-serif;
+    font-size:13px; font-weight:700; letter-spacing:1px;
+    color:#fff; padding:15px 30px;
+    background:linear-gradient(90deg, var(--pink), var(--purple));
+    clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);
+    box-shadow:0 0 25px rgba(178,60,255,0.5);
+    transition:filter .2s;
+  }
+  .btn-primary:hover{ filter:brightness(1.2); }
+  .btn-ghost{
+    font-family:'Orbitron', sans-serif;
+    font-size:13px; font-weight:700; letter-spacing:1px;
+    color:#dcd0ff; padding:15px 30px;
+    border:1px solid rgba(138,63,251,0.5);
+    clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);
+  }
+
+  .hero-stats{
+    display:flex; justify-content:center; gap:60px;
+    margin-top:60px; flex-wrap:wrap;
+  }
+  .stat b{
+    display:block; font-family:'Orbitron',sans-serif; font-size:26px; font-weight:900;
+    color:#fff; text-shadow:0 0 14px rgba(46,196,255,0.7);
+  }
+  .stat span{ font-size:13px; color:#9d8fc7; letter-spacing:0.5px; }
+
+  /* ---------- SECTION DIVIDER CARDS (hexagon, like reference) ---------- */
+  .divider-row{
+    display:grid; grid-template-columns:repeat(2, 1fr);
+    gap:22px; max-width:400px; margin:0 auto 50px;
+  }
+  .div-tile{
+    position:relative; width:100%; height:158px; cursor:pointer;
+  }
+  .div-panel{
+    position:absolute; bottom:0; left:0; width:100%; height:98px;
+    padding:2px;
+    clip-path:polygon(20px 0,100% 0,100% 100%,0 100%,0 20px);
+    background:linear-gradient(135deg, var(--c1), var(--c2) 50%, var(--c3) 100%);
+    box-shadow:0 0 16px color-mix(in srgb, var(--c2) 55%, transparent);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .div-tile:hover .div-panel{ transform:translateY(-4px); box-shadow:0 0 26px color-mix(in srgb, var(--c2) 75%, transparent); }
+  .div-tile.active .div-panel{ box-shadow:0 0 30px color-mix(in srgb, var(--c2) 90%, transparent); }
+  .div-inner{
+    position:relative; width:100%; height:100%;
+    clip-path:polygon(19px 0,100% 0,100% 100%,0 100%,0 19px);
+    background:linear-gradient(160deg,#1a0e30 0%, var(--panel) 70%);
+    display:flex; align-items:flex-end; justify-content:center;
+    padding-bottom:14px; overflow:hidden;
+  }
+  .div-inner::before{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 7px);
+  }
+  .div-corner{
+    position:absolute; bottom:0; left:-11px; width:22px; height:22px;
+    background:linear-gradient(135deg, var(--c1), var(--c2));
+    clip-path:polygon(100% 0,100% 100%,0 100%);
+  }
+  .div-label{
+    position:relative; z-index:2;
+    font-family:'Orbitron', sans-serif; font-size:13px; font-weight:900;
+    letter-spacing:1.5px; color:#fff; text-align:center; padding:0 6px;
+    text-shadow:0 0 8px color-mix(in srgb, var(--c2) 80%, white);
+  }
+  .div-icon{
+    position:absolute; top:-14px; left:50%;
+    transform:translateX(-50%) rotate(-8deg);
+    width:80px; height:80px;
+    filter:drop-shadow(0 0 12px color-mix(in srgb, var(--c2) 85%, transparent));
+    animation:float 3.2s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform:translateX(-50%) rotate(-8deg) translateY(0); }
+    50%{ transform:translateX(-50%) rotate(-8deg) translateY(-6px); }
+  }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .section{ padding:70px 0; }
+  .section-head{ text-align:center; margin-bottom:44px; }
+  .eyebrow{
+    font-family:'Orbitron', sans-serif; font-size:11px; font-weight:700;
+    letter-spacing:3px; color:var(--blue); text-transform:uppercase;
+  }
+  .section-head h2{
+    font-family:'Orbitron', sans-serif; font-weight:900;
+    font-size:clamp(24px,3.6vw,36px); color:#fff; margin-top:10px;
+    text-shadow:0 0 20px rgba(158,60,255,0.4);
+  }
+
+  /* ---------- PRODUCT CARDS ---------- */
+  .pkg-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr));
+    gap:22px;
+  }
+  .pkg-card{
+    position:relative; padding:2px;
+    clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
+    background:linear-gradient(135deg, var(--pink), var(--purple) 55%, var(--blue));
+    transition:transform .2s ease;
+  }
+  .pkg-card:hover{ transform:translateY(-6px); }
+  .pkg-card.best .pkg-inner::after{
+    content:"ХИТ"; position:absolute; top:14px; right:-30px;
+    background:linear-gradient(90deg, var(--pink), var(--purple));
+    color:#fff; font-family:'Orbitron',sans-serif; font-size:10px; font-weight:700;
+    padding:4px 34px; transform:rotate(35deg); letter-spacing:1px;
+    box-shadow:0 0 10px rgba(255,46,166,0.6);
+  }
+  .pkg-inner{
+    position:relative; overflow:hidden;
+    clip-path:polygon(19px 0,100% 0,100% calc(100% - 19px),calc(100% - 19px) 100%,0 100%,0 19px);
+    background:linear-gradient(160deg,#160c28 0%, var(--panel) 75%);
+    padding:26px 20px 22px;
+    text-align:center;
+  }
+  .pkg-inner::before{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 8px);
+  }
+  .pkg-icon{
+    width:56px; height:56px; margin:0 auto 14px;
+    filter:drop-shadow(0 0 10px rgba(178,60,255,0.8));
+  }
+  .pkg-amount{
+    font-family:'Orbitron', sans-serif; font-size:22px; font-weight:900;
+    color:#fff; text-shadow:0 0 10px rgba(46,196,255,0.6);
+  }
+  .pkg-amount span{ font-size:13px; color:#9d8fc7; font-weight:600; }
+  .pkg-bonus{ margin-top:4px; font-size:13px; color:#ff8fd6; font-weight:600; }
+  .pkg-divider{ margin:16px 0; height:1px; background:linear-gradient(90deg,transparent, rgba(178,60,255,0.5), transparent); }
+  .pkg-price{ font-family:'Orbitron',sans-serif; font-size:19px; font-weight:900; color:var(--blue); text-shadow:0 0 8px rgba(46,196,255,0.6);}
+  .pkg-price s{ display:block; font-size:12px; color:#786a9c; font-weight:500; text-shadow:none; }
+  .pkg-buy{
+    margin-top:14px; display:block; width:100%;
+    font-family:'Orbitron', sans-serif; font-size:11px; font-weight:700; letter-spacing:1px;
+    color:#fff; padding:10px 0;
+    background:linear-gradient(90deg, var(--pink), var(--purple));
+    clip-path:polygon(8px 0,100% 0,100% 100%,0 100%);
+    cursor:pointer; transition:filter .2s;
+  }
+  .pkg-buy:hover{ filter:brightness(1.25); }
+
+  /* ---------- TABS PANEL CONTENT ---------- */
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+
+  /* ---------- HOME / SHOP VIEW SWITCH ---------- */
+  #shop-view{ display:none; }
+  #shop-view.active{ display:block; }
+  #home-view.hidden{ display:none; }
+
+  .back-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Orbitron', sans-serif; font-size:12px; font-weight:700; letter-spacing:1px;
+    color:#dcd0ff; padding:10px 18px; margin-bottom:30px;
+    border:1px solid rgba(138,63,251,0.5);
+    clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);
+    background:rgba(138,63,251,0.08);
+    cursor:pointer; transition:background .2s;
+  }
+  .back-btn:hover{ background:rgba(138,63,251,0.2); }
+
+  /* ---------- WHY US ---------- */
+  .why-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:24px;
+  }
+  .why-card{
+    background:linear-gradient(160deg,#150a26,#0a0614);
+    border:1px solid rgba(138,63,251,0.3);
+    padding:26px 22px;
+    clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px);
+  }
+  .why-card b{
+    display:block; font-family:'Orbitron',sans-serif; font-size:15px; color:#fff; margin-bottom:8px;
+    letter-spacing:0.5px;
+  }
+  .why-card p{ font-size:14px; color:#a698cb; line-height:1.5; }
+  .why-num{
+    font-family:'Orbitron',sans-serif; font-weight:900; font-size:26px;
+    background:linear-gradient(90deg, var(--pink), var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:10px; display:block;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:40px; padding:44px 0 30px;
+    border-top:1px solid rgba(138,63,251,0.25);
+    text-align:center;
+  }
+  footer .logo{ justify-content:center; margin-bottom:14px; }
+  footer p{ color:#7c6fa0; font-size:13px; max-width:480px; margin:0 auto 18px; }
+  .foot-links{ display:flex; gap:22px; justify-content:center; font-size:13px; color:#a698cb; flex-wrap:wrap; }
+
+  @media (max-width:760px){
+    .nav-links{ display:none; }
+  }
+
+  @media (max-width:480px){
+    .divider-row{ gap:10px; max-width:320px; }
+    .div-tile{ height:130px; }
+    .div-panel{ height:82px; }
+    .div-label{ font-size:11px; letter-spacing:1px; }
+    .div-icon{ width:62px; height:62px; top:-10px; }
+  }
+
+  /* ---------- BODY PADDING FOR BOTTOM NAV ---------- */
+  body{ padding-bottom:86px; }
+
+  /* ---------- BOTTOM NAV ---------- */
+  .bottom-nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:100;
+    display:flex; justify-content:center;
+    background:rgba(8,4,14,0.92);
+    backdrop-filter:blur(14px);
+    border-top:1px solid rgba(138,63,251,0.35);
+    box-shadow:0 -6px 30px rgba(138,63,251,0.15);
+  }
+  .bn-inner{
+    display:flex; width:100%; max-width:520px;
+  }
+  .bn-item{
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
+    padding:12px 2px 10px; cursor:pointer; background:none; border:none;
+    font-family:'Rajdhani', sans-serif; color:#8577a8;
+    transition:color .2s;
+  }
+  .bn-item svg{ width:21px; height:21px; stroke:#8577a8; fill:none; stroke-width:1.8; transition:stroke .2s, filter .2s; }
+  .bn-item span{ font-size:10px; font-weight:700; letter-spacing:0.2px; white-space:nowrap; }
+  .bn-item.active{ color:#fff; }
+  .bn-item.active svg{ stroke:#ff2ea6; filter:drop-shadow(0 0 6px rgba(255,46,166,0.8)); }
+
+  @media (max-width:400px){
+    .bn-item span{ font-size:9px; }
+    .bn-item svg{ width:19px; height:19px; }
+  }
+
+  /* ---------- SUPPORT / FAQ ---------- */
+  .faq-list{ display:flex; flex-direction:column; gap:12px; max-width:640px; margin:0 auto 40px; }
+  .faq-item{
+    background:linear-gradient(160deg,#150a26,#0a0614);
+    border:1px solid rgba(138,63,251,0.3);
+    clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px);
+    overflow:hidden;
+  }
+  .faq-q{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:18px 20px; cursor:pointer; user-select:none;
+  }
+  .faq-q b{ font-family:'Orbitron',sans-serif; font-size:14px; color:#fff; font-weight:700; letter-spacing:0.2px; }
+  .faq-icon{
+    flex-shrink:0; width:20px; height:20px; position:relative;
+  }
+  .faq-icon::before, .faq-icon::after{
+    content:""; position:absolute; background:#ff2ea6; border-radius:2px;
+  }
+  .faq-icon::before{ top:50%; left:0; width:100%; height:2px; transform:translateY(-50%); }
+  .faq-icon::after{ top:0; left:50%; width:2px; height:100%; transform:translateX(-50%); transition:transform .2s; }
+  .faq-item.open .faq-icon::after{ transform:translateX(-50%) scaleY(0); }
+  .faq-a{
+    max-height:0; overflow:hidden; transition:max-height .25s ease, padding .25s ease;
+    padding:0 20px; font-size:14px; color:#a698cb; line-height:1.6;
+  }
+  .faq-item.open .faq-a{ max-height:220px; padding:0 20px 18px; }
+  .support-contact{
+    max-width:640px; margin:0 auto; text-align:center;
+    background:linear-gradient(160deg,#1a0e30,#0b0616);
+    border:1px solid rgba(138,63,251,0.35);
+    clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px);
+    padding:30px 24px;
+  }
+  .support-contact p{ color:#b7a9dc; font-size:14px; margin-bottom:18px; }
+  .support-links{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .support-link{
+    font-family:'Orbitron',sans-serif; font-size:12px; font-weight:700; letter-spacing:1px;
+    color:#fff; padding:12px 22px;
+    background:linear-gradient(90deg, var(--pink), var(--purple));
+    clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);
+  }
+  .support-link.ghost{
+    background:none; border:1px solid rgba(138,63,251,0.5); color:#dcd0ff;
+  }
+
+  /* ---------- SIDE VIEWS (about / orders / profile) ---------- */
+  #about-view, #orders-view, #profile-view, #support-view{ display:none; }
+  #about-view.active, #orders-view.active, #profile-view.active, #support-view.active{ display:block; }
+
+  .page-hero{ text-align:center; padding:56px 0 10px; }
+  .page-hero .eyebrow{ display:block; margin-bottom:8px; }
+
+  /* ---------- ORDERS ---------- */
+  .order-filters{
+    display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:34px;
+  }
+  .of-btn{
+    font-family:'Orbitron', sans-serif; font-size:11px; font-weight:700; letter-spacing:1px;
+    color:#c9bce8; padding:10px 18px;
+    border:1px solid rgba(138,63,251,0.4);
+    clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);
+    background:rgba(138,63,251,0.06); cursor:pointer; transition:.2s;
+  }
+  .of-btn.active{
+    color:#fff; background:linear-gradient(90deg, var(--pink), var(--purple));
+    border-color:transparent;
+  }
+  .order-list{ display:flex; flex-direction:column; gap:14px; max-width:640px; margin:0 auto; }
+  .order-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:linear-gradient(160deg,#150a26,#0a0614);
+    border:1px solid rgba(138,63,251,0.3);
+    clip-path:polygon(14px 0,100% 0,100% 100%,0 100%,0 14px);
+    padding:16px 20px;
+  }
+  .order-row.hidden{ display:none; }
+  .order-info b{ display:block; font-family:'Orbitron',sans-serif; font-size:14px; color:#fff; margin-bottom:4px; }
+  .order-info span{ font-size:13px; color:#8577a8; }
+  .order-status{
+    font-family:'Orbitron', sans-serif; font-size:10px; font-weight:700; letter-spacing:1px;
+    padding:6px 14px; white-space:nowrap;
+    clip-path:polygon(8px 0,100% 0,100% 100%,0 100%);
+  }
+  .status-done{ background:rgba(46,255,159,0.15); color:#3fffb0; border:1px solid rgba(46,255,159,0.4); }
+  .status-error{ background:rgba(255,46,90,0.15); color:#ff5e7a; border:1px solid rgba(255,46,90,0.4); }
+  .status-process{ background:rgba(46,196,255,0.15); color:#4fd2ff; border:1px solid rgba(46,196,255,0.4); }
+
+  /* ---------- PROFILE ---------- */
+  .profile-card{
+    max-width:420px; margin:0 auto;
+    background:linear-gradient(160deg,#150a26,#0a0614);
+    border:1px solid rgba(138,63,251,0.35);
+    clip-path:polygon(20px 0,100% 0,100% 100%,0 100%,0 20px);
+    padding:34px 28px; text-align:center;
+  }
+  .profile-avatar{
+    width:74px; height:74px; margin:0 auto 16px;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+    box-shadow:0 0 20px rgba(158,60,255,0.6);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Orbitron',sans-serif; font-weight:900; font-size:24px; color:#fff;
+    overflow:hidden;
+  }
+  .profile-avatar img{ width:100%; height:100%; object-fit:cover; }
+  .profile-card h3{ font-family:'Orbitron',sans-serif; font-size:18px; color:#fff; margin-bottom:4px; }
+  .profile-card .p-sub{ font-size:13px; color:#8577a8; margin-bottom:24px; }
+  .profile-stats{ display:flex; justify-content:space-around; margin-bottom:26px; }
+  .profile-stats div b{ display:block; font-family:'Orbitron',sans-serif; font-size:18px; color:#fff; }
+  .profile-stats div span{ font-size:12px; color:#8577a8; }
+  .profile-field{ text-align:left; margin-bottom:16px; }
+  .profile-field label{ display:block; font-size:12px; color:#a698cb; margin-bottom:6px; letter-spacing:0.5px; }
+  .profile-field input{
+    width:100%; padding:11px 14px; font-size:14px; font-family:'Rajdhani',sans-serif;
+    background:rgba(138,63,251,0.08); border:1px solid rgba(138,63,251,0.35);
+    color:#fff; clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 100%);
+  }
+  .profile-field input:focus{ outline:none; border-color:var(--pink); }
+
+  /* ---------- LIVE CHAT WIDGET ---------- */
+  .chat-toggle{
+    position:fixed; right:18px; bottom:96px; z-index:150;
+    width:56px; height:56px; border:none; cursor:pointer;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+    box-shadow:0 0 20px rgba(158,60,255,0.6);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .chat-toggle svg{ width:24px; height:24px; stroke:#fff; fill:none; stroke-width:2; }
+  .chat-toggle .chat-dot{
+    position:absolute; top:-2px; right:-2px; width:13px; height:13px; border-radius:50%;
+    background:#3fffb0; box-shadow:0 0 8px rgba(63,255,176,0.9); border:2px solid #0a0616;
+  }
+  .chat-panel{
+    position:fixed; right:18px; bottom:164px; z-index:150;
+    width:340px; max-width:calc(100vw - 36px); height:440px; max-height:60vh;
+    background:linear-gradient(160deg,#150a26,#0a0614);
+    border:1px solid rgba(138,63,251,0.4);
+    clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px);
+    display:none; flex-direction:column; overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,0.55), 0 0 30px rgba(138,63,251,0.25);
+  }
+  .chat-panel.active{ display:flex; }
+  .chat-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 16px; border-bottom:1px solid rgba(138,63,251,0.3);
+    background:linear-gradient(90deg, rgba(255,46,166,0.12), rgba(138,63,251,0.12));
+  }
+  .chat-header-title b{ display:block; font-family:'Orbitron',sans-serif; font-size:13px; color:#fff; letter-spacing:0.5px; }
+  .chat-header-title span{ font-size:11px; color:#3fffb0; display:flex; align-items:center; gap:5px; margin-top:2px; }
+  .chat-header-title span::before{ content:""; width:6px; height:6px; border-radius:50%; background:#3fffb0; box-shadow:0 0 6px #3fffb0; }
+  .chat-close{ background:none; border:none; color:#8577a8; font-size:18px; cursor:pointer; line-height:1; }
+  .chat-close:hover{ color:#fff; }
+  .chat-messages{ flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .chat-msg{ max-width:82%; padding:9px 13px; font-size:13.5px; line-height:1.4; }
+  .chat-msg.bot{
+    align-self:flex-start; background:rgba(138,63,251,0.15); border:1px solid rgba(138,63,251,0.3);
+    color:#e4dcff; clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);
+  }
+  .chat-msg.user{
+    align-self:flex-end; background:linear-gradient(90deg, var(--pink), var(--purple));
+    color:#fff; clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 100%);
+  }
+  .chat-typing{ align-self:flex-start; font-size:12px; color:#8577a8; padding:2px 13px; font-style:italic; }
+  .chat-input-row{ display:flex; gap:8px; padding:12px; border-top:1px solid rgba(138,63,251,0.3); }
+  .chat-input-row input{
+    flex:1; min-width:0; padding:10px 14px; font-size:13.5px; font-family:'Rajdhani',sans-serif;
+    background:rgba(138,63,251,0.08); border:1px solid rgba(138,63,251,0.35);
+    color:#fff; clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 100%);
+  }
+  .chat-input-row input:focus{ outline:none; border-color:var(--pink); }
+  .chat-send{
+    width:40px; height:40px; flex-shrink:0; border:none; cursor:pointer;
+    background:linear-gradient(135deg, var(--pink), var(--purple));
+    clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 100%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .chat-send svg{ width:17px; height:17px; stroke:#fff; fill:none; stroke-width:2; }
+
+  @media (max-width:480px){
+    .chat-panel{ right:10px; left:10px; width:auto; max-width:none; bottom:150px; max-height:52vh; }
+    .chat-toggle{ right:14px; bottom:88px; width:50px; height:50px; }
+    .chat-toggle svg{ width:21px; height:21px; }
+  }
+
+  /* ---------- PAYMENT MODAL ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(3,1,7,0.75); backdrop-filter:blur(6px);
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.active{ display:flex; }
+  .modal-box{
+    width:100%; max-width:400px; padding:2px;
+    clip-path:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px);
+    background:linear-gradient(135deg, var(--pink), var(--purple) 55%, var(--blue));
+  }
+  .modal-inner{
+    position:relative; overflow:hidden;
+    clip-path:polygon(21px 0,100% 0,100% 100%,0 100%,0 21px);
+    background:linear-gradient(160deg,#160c28 0%, var(--panel) 80%);
+    padding:28px 26px 26px;
+  }
+  .modal-close{
+    position:absolute; top:16px; right:18px;
+    background:none; border:none; color:#8577a8; font-size:20px; cursor:pointer; line-height:1;
+  }
+  .modal-close:hover{ color:#fff; }
+  .modal-inner h3{
+    font-family:'Orbitron',sans-serif; font-size:17px; color:#fff; margin-bottom:4px; padding-right:20px;
+  }
+  .modal-item-price{ font-size:14px; color:#9d8fc7; margin-bottom:22px; }
+  .modal-field{ margin-bottom:16px; }
+  .modal-field label{ display:block; font-size:12px; color:#a698cb; margin-bottom:6px; letter-spacing:0.5px; }
+  .modal-field input{
+    width:100%; padding:11px 14px; font-size:14px; font-family:'Rajdhani',sans-serif;
+    background:rgba(138,63,251,0.08); border:1px solid rgba(138,63,251,0.35);
+    color:#fff; clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 100%);
+  }
+  .modal-field input:focus{ outline:none; border-color:var(--pink); }
+  .promo-row{ display:flex; gap:8px; }
+  .promo-row input{ flex:1; }
+  .promo-hint{ font-size:12px; color:#7bffe0; margin-bottom:8px; }
+  .promo-hint b{ color:#3fffb0; letter-spacing:0.5px; }
+  .promo-apply{
+    font-family:'Orbitron',sans-serif; font-size:11px; font-weight:700;
+    color:#fff; padding:0 16px;
+    background:linear-gradient(90deg, var(--purple), var(--blue));
+    clip-path:polygon(6px 0,100% 0,100% 100%,0 100%);
+    cursor:pointer; white-space:nowrap;
+  }
+  .promo-msg{ font-size:12px; margin-top:8px; min-height:14px; }
+  .modal-divider{ margin:18px 0; height:1px; background:linear-gradient(90deg,transparent, rgba(178,60,255,0.5), transparent); }
+  .modal-total{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .modal-total span{ font-size:13px; color:#a698cb; }
+  .modal-total b{ font-family:'Orbitron',sans-serif; font-size:20px; color:var(--blue); text-shadow:0 0 8px rgba(46,196,255,0.6); }
+  .modal-total b s{ display:block; font-size:12px; color:#786a9c; font-weight:500; text-shadow:none; }
+  .modal-pay-btn{
+    width:100%; padding:14px 0;
+    font-family:'Orbitron',sans-serif; font-size:13px; font-weight:700; letter-spacing:1px;
+    color:#fff; background:linear-gradient(90deg, var(--pink), var(--purple));
+    clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);
+    border:none; cursor:pointer; transition:filter .2s;
+  }
+  .modal-pay-btn:hover{ filter:brightness(1.2); }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><div class="logo-mark"></div>NEON <span>UC</span></div>
+    <nav class="nav-links">
+      <a href="#" id="nav-packages">Пакеты UC</a>
+      <a href="#" id="nav-about">Гарантии</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a href="#" class="nav-cta" id="nav-cta-btn">Пополнить</a>
+  </div>
+</header>
+
+<div id="home-view">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="hero-tag">★ Мгновенное пополнение</span>
+    <h1>ПОПОЛНЕНИЕ <span class="grad">PUBG MOBILE</span><br>UC ПО ЛУЧШЕМУ КУРСУ</h1>
+    <p>Покупай UC, Royal Pass и наборы без переплат. Зачисление на аккаунт за 1–5 минут, оплата картой, СБП или криптой.</p>
+    <div class="hero-btns">
+      <a href="#" id="hero-buy-btn" class="btn-primary">Купить UC</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="sections">
+  <div class="section-head">
+    <span class="eyebrow">Разделы магазина</span>
+    <h2>Выбери, что пополнить</h2>
+  </div>
+
+  <div class="divider-row">
+    <div class="div-tile active" data-tab="uc" style="--c1:#ff3fd8; --c2:#8a3ffb; --c3:#33c7ff;">
+      <div class="div-panel"><div class="div-inner"><div class="div-corner"></div><div class="div-label">UC ПАКЕТЫ</div></div></div>
+      <svg class="div-icon" viewBox="0 0 100 100">
+        <defs><linearGradient id="i1t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3b9ff"/><stop offset="100%" stop-color="#c86bff"/></linearGradient>
+        <linearGradient id="i1l" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8a3ffb"/><stop offset="100%" stop-color="#3f1a8f"/></linearGradient>
+        <linearGradient id="i1r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c86bff"/><stop offset="100%" stop-color="#6a2bd9"/></linearGradient></defs>
+        <polygon points="50,6 88,26 50,46 12,26" fill="url(#i1t)" stroke="#fff" stroke-opacity="0.4" stroke-width="0.6"/>
+        <polygon points="12,26 50,46 50,90 12,70" fill="url(#i1l)" stroke="#fff" stroke-opacity="0.25" stroke-width="0.6"/>
+        <polygon points="88,26 50,46 50,90 88,70" fill="url(#i1r)" stroke="#fff" stroke-opacity="0.25" stroke-width="0.6"/>
+      </svg>
+    </div>
+
+    <div class="div-tile" data-tab="pass" style="--c1:#ff2e6b; --c2:#b8296a; --c3:#ff7a3d;">
+      <div class="div-panel"><div class="div-inner"><div class="div-corner"></div><div class="div-label">ROYAL PASS</div></div></div>
+      <svg class="div-icon" viewBox="0 0 100 100">
+        <defs><linearGradient id="i2t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd6dc"/><stop offset="100%" stop-color="#ff7aa0"/></linearGradient>
+        <linearGradient id="i2l" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff2e6b"/><stop offset="100%" stop-color="#8f1140"/></linearGradient>
+        <linearGradient id="i2r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff7a3d"/><stop offset="100%" stop-color="#c23a12"/></linearGradient></defs>
+        <polygon points="50,6 88,26 50,46 12,26" fill="url(#i2t)" stroke="#fff" stroke-opacity="0.4" stroke-width="0.6"/>
+        <polygon points="12,26 50,46 50,90 12,70" fill="url(#i2l)" stroke="#fff" stroke-opacity="0.25" stroke-width="0.6"/>
+        <polygon points="88,26 50,46 50,90 88,70" fill="url(#i2r)" stroke="#fff" stroke-opacity="0.25" stroke-width="0.6"/>
+        <circle cx="50" cy="18" r="2.6" fill="#7a1030"/><circle cx="38" cy="24" r="2.2" fill="#7a1030"/><circle cx="62" cy="24" r="2.2" fill="#7a1030"/>
+      </svg>
+    </div>
+
+    <div class="div-tile" data-tab="sets" style="--c1:#2ec4ff; --c2:#2f8bff; --c3:#7bffe0;">
+      <div class="div-panel"><div class="div-inner"><div class="div-corner"></div><div class="div-label">НАБОРЫ</div></div></div>
+      <svg class="div-icon" viewBox="0 0 100 100">
+        <defs><linearGradient id="i3a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bdeaff"/><stop offset="100%" stop-color="#2ec4ff"/></linearGradient>
+        <linearGradient id="i3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7bffe0"/><stop offset="100%" stop-color="#1f9f9c"/></linearGradient>
+        <linearGradient id="i3c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8fb3ff"/><stop offset="100%" stop-color="#2f4fbf"/></linearGradient></defs>
+        <polygon points="35,10 55,20 48,42 25,35" fill="url(#i3a)" stroke="#fff" stroke-opacity="0.4" stroke-width="0.6"/>
+        <polygon points="55,20 82,32 66,55 48,42" fill="url(#i3b)" stroke="#fff" stroke-opacity="0.35" stroke-width="0.6"/>
+        <polygon points="25,35 48,42 40,78 15,62" fill="url(#i3c)" stroke="#fff" stroke-opacity="0.3" stroke-width="0.6"/>
+        <polygon points="48,42 66,55 55,86 40,78" fill="url(#i3a)" stroke="#fff" stroke-opacity="0.3" stroke-width="0.6"/>
+      </svg>
+    </div>
+
+    <div class="div-tile" data-tab="topsale" style="--c1:#33c7ff; --c2:#5b6dff; --c3:#a13cff;">
+      <div class="div-panel"><div class="div-inner"><div class="div-corner"></div><div class="div-label">ТОП ПРОДАЖ</div></div></div>
+      <svg class="div-icon" viewBox="0 0 100 100">
+        <defs><linearGradient id="i5a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cfe8ff"/><stop offset="100%" stop-color="#33c7ff"/></linearGradient>
+        <linearGradient id="i5b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d9e0ff"/><stop offset="100%" stop-color="#5b6dff"/></linearGradient></defs>
+        <rect x="14" y="30" width="72" height="46" rx="6" fill="none" stroke="url(#i5a)" stroke-width="3"/>
+        <circle cx="50" cy="20" r="8" fill="none" stroke="url(#i5b)" stroke-width="3"/>
+        <line x1="50" y1="28" x2="50" y2="34" stroke="url(#i5b)" stroke-width="3"/>
+        <polyline points="22,62 36,44 48,58 62,36 78,50" fill="none" stroke="url(#i5a)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</div><!-- /home-view -->
+
+<div id="shop-view">
+<section class="wrap section" id="packages">
+  <button class="back-btn" id="back-home" type="button">← На главную</button>
+
+  <!-- TAB: UC packages -->
+  <div class="tab-panel active" id="tab-uc">
+    <div class="section-head">
+      <span class="eyebrow">Раздел · UC пакеты</span>
+      <h2>Выбери количество UC</h2>
+    </div>
+    <div class="pkg-grid">
+
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#c86bff"/><polygon points="15,30 50,50 50,90 15,70" fill="#6a2bd9"/><polygon points="85,30 50,50 50,90 85,70" fill="#8a3ffb"/></svg>
+        <div class="pkg-amount">60 <span>UC</span></div>
+        <div class="pkg-bonus">Стартовый набор</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">129 ₽</div>
+        <button class="pkg-buy" data-name="60 UC" data-price="129" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#c86bff"/><polygon points="15,30 50,50 50,90 15,70" fill="#6a2bd9"/><polygon points="85,30 50,50 50,90 85,70" fill="#8a3ffb"/></svg>
+        <div class="pkg-amount">325 <span>UC</span></div>
+        <div class="pkg-bonus">+ 25 UC бонус</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">549 ₽</div>
+        <button class="pkg-buy" data-name="325 UC" data-price="549" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+
+      <div class="pkg-card best"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#c86bff"/><polygon points="15,30 50,50 50,90 15,70" fill="#6a2bd9"/><polygon points="85,30 50,50 50,90 85,70" fill="#8a3ffb"/></svg>
+        <div class="pkg-amount">660 <span>UC</span></div>
+        <div class="pkg-bonus">+ 60 UC бонус</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">1 049 ₽<s>1 190 ₽</s></div>
+        <button class="pkg-buy" data-name="660 UC" data-price="1049" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#c86bff"/><polygon points="15,30 50,50 50,90 15,70" fill="#6a2bd9"/><polygon points="85,30 50,50 50,90 85,70" fill="#8a3ffb"/></svg>
+        <div class="pkg-amount">1800 <span>UC</span></div>
+        <div class="pkg-bonus">+ 200 UC бонус</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">2 699 ₽</div>
+        <button class="pkg-buy" data-name="1800 UC" data-price="2699" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#c86bff"/><polygon points="15,30 50,50 50,90 15,70" fill="#6a2bd9"/><polygon points="85,30 50,50 50,90 85,70" fill="#8a3ffb"/></svg>
+        <div class="pkg-amount">3850 <span>UC</span></div>
+        <div class="pkg-bonus">+ 500 UC бонус</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">5 399 ₽</div>
+        <button class="pkg-buy" data-name="3850 UC" data-price="5399" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#c86bff"/><polygon points="15,30 50,50 50,90 15,70" fill="#6a2bd9"/><polygon points="85,30 50,50 50,90 85,70" fill="#8a3ffb"/></svg>
+        <div class="pkg-amount">8100 <span>UC</span></div>
+        <div class="pkg-bonus">+ 1200 UC бонус</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">10 990 ₽</div>
+        <button class="pkg-buy" data-name="8100 UC" data-price="10990" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+
+    </div>
+  </div>
+
+  <!-- TAB: Royal Pass -->
+  <div class="tab-panel" id="tab-pass">
+    <div class="section-head">
+      <span class="eyebrow">Раздел · Royal Pass</span>
+      <h2>Royal Pass</h2>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#ff7aa0"/><polygon points="15,30 50,50 50,90 15,70" fill="#8f1140"/><polygon points="85,30 50,50 50,90 85,70" fill="#ff2e6b"/></svg>
+        <div class="pkg-amount">Royal Pass <span>сезон</span></div>
+        <div class="pkg-bonus">Базовый пропуск</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">699 ₽</div>
+        <button class="pkg-buy" data-name="Royal Pass сезон" data-price="699" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+      <div class="pkg-card best"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#ff7aa0"/><polygon points="15,30 50,50 50,90 15,70" fill="#8f1140"/><polygon points="85,30 50,50 50,90 85,70" fill="#ff2e6b"/></svg>
+        <div class="pkg-amount">Royal Pass <span>Plus</span></div>
+        <div class="pkg-bonus">+ 25 уровней сразу</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">1 990 ₽</div>
+        <button class="pkg-buy" data-name="Royal Pass Plus" data-price="1990" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#ff7aa0"/><polygon points="15,30 50,50 50,90 15,70" fill="#8f1140"/><polygon points="85,30 50,50 50,90 85,70" fill="#ff2e6b"/></svg>
+        <div class="pkg-amount">+10 <span>уровней</span></div>
+        <div class="pkg-bonus">Докупка уровней</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">449 ₽</div>
+        <button class="pkg-buy" data-name="+10 уровней" data-price="449" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- TAB: Sets -->
+  <div class="tab-panel" id="tab-sets">
+    <div class="section-head">
+      <span class="eyebrow">Раздел · Наборы</span>
+      <h2>Готовые наборы предметов</h2>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="35,10 55,20 48,42 25,35" fill="#bdeaff"/><polygon points="55,20 82,32 66,55 48,42" fill="#1f9f9c"/><polygon points="25,35 48,42 40,78 15,62" fill="#2f4fbf"/><polygon points="48,42 66,55 55,86 40,78" fill="#2ec4ff"/></svg>
+        <div class="pkg-amount">Набор <span>«Старт»</span></div>
+        <div class="pkg-bonus">Скин + эмоция</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">899 ₽</div>
+        <button class="pkg-buy" data-name="Набор «Старт»" data-price="899" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+      <div class="pkg-card best"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="35,10 55,20 48,42 25,35" fill="#bdeaff"/><polygon points="55,20 82,32 66,55 48,42" fill="#1f9f9c"/><polygon points="25,35 48,42 40,78 15,62" fill="#2f4fbf"/><polygon points="48,42 66,55 55,86 40,78" fill="#2ec4ff"/></svg>
+        <div class="pkg-amount">Набор <span>«Легенда»</span></div>
+        <div class="pkg-bonus">Скин + оружие + рамка</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">2 490 ₽</div>
+        <button class="pkg-buy" data-name="Набор «Легенда»" data-price="2490" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="35,10 55,20 48,42 25,35" fill="#bdeaff"/><polygon points="55,20 82,32 66,55 48,42" fill="#1f9f9c"/><polygon points="25,35 48,42 40,78 15,62" fill="#2f4fbf"/><polygon points="48,42 66,55 55,86 40,78" fill="#2ec4ff"/></svg>
+        <div class="pkg-amount">Набор <span>«Скины»</span></div>
+        <div class="pkg-bonus">3 случайных скина</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">1 290 ₽</div>
+        <button class="pkg-buy" data-name="Набор «Скины»" data-price="1290" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- TAB: Top sales -->
+  <div class="tab-panel" id="tab-topsale">
+    <div class="section-head">
+      <span class="eyebrow">Раздел · Топ продаж</span>
+      <h2>Самые популярные товары</h2>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card best"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#c86bff"/><polygon points="15,30 50,50 50,90 15,70" fill="#6a2bd9"/><polygon points="85,30 50,50 50,90 85,70" fill="#8a3ffb"/></svg>
+        <div class="pkg-amount">660 <span>UC</span></div>
+        <div class="pkg-bonus">Хит продаж недели</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">1 049 ₽</div>
+        <button class="pkg-buy" data-name="660 UC" data-price="1049" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="50,10 85,30 50,50 15,30" fill="#ff7aa0"/><polygon points="15,30 50,50 50,90 15,70" fill="#8f1140"/><polygon points="85,30 50,50 50,90 85,70" fill="#ff2e6b"/></svg>
+        <div class="pkg-amount">Royal Pass <span>Plus</span></div>
+        <div class="pkg-bonus">2 место по продажам</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">1 990 ₽</div>
+        <button class="pkg-buy" data-name="Royal Pass Plus" data-price="1990" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+      <div class="pkg-card"><div class="pkg-inner">
+        <svg class="pkg-icon" viewBox="0 0 100 100"><polygon points="35,10 55,20 48,42 25,35" fill="#bdeaff"/><polygon points="55,20 82,32 66,55 48,42" fill="#1f9f9c"/><polygon points="25,35 48,42 40,78 15,62" fill="#2f4fbf"/><polygon points="48,42 66,55 55,86 40,78" fill="#2ec4ff"/></svg>
+        <div class="pkg-amount">Набор <span>«Легенда»</span></div>
+        <div class="pkg-bonus">3 место по продажам</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">2 490 ₽</div>
+        <button class="pkg-buy" data-name="Набор «Легенда»" data-price="2490" type="button" onclick="openPayment(this, event)">Купить</button>
+      </div></div>
+    </div>
+  </div>
+
+</section>
+</div><!-- /shop-view -->
+
+<!-- ===================== ABOUT VIEW ===================== -->
+<div id="about-view">
+  <div class="page-hero wrap">
+    <span class="eyebrow">Наш подход</span>
+    <h2 style="font-family:'Orbitron',sans-serif; color:#fff; font-size:clamp(24px,3.6vw,36px); text-shadow:0 0 20px rgba(158,60,255,0.4);">Работаем на репутации, а не на разовой сделке</h2>
+    <p style="max-width:520px; margin:18px auto 0; color:#b7a9dc; font-size:16px; font-weight:500;">Каждый заказ обрабатывает живой оператор, а не автоматика вслепую — поэтому ошибки редки, а если что-то пошло не так, мы сами доводим заказ до конца.</p>
+  </div>
+  <section class="wrap section" style="padding-top:30px;">
+    <div class="why-grid">
+      <div class="why-card"><span class="why-num">01</span><b>Быстрое зачисление</b><p>UC приходит на аккаунт за 2–5 минут после оплаты, без ожидания подтверждений.</p></div>
+      <div class="why-card"><span class="why-num">02</span><b>Официальные методы</b><p>Пополнение через проверенные каналы, без блокировок и риска для аккаунта.</p></div>
+      <div class="why-card"><span class="why-num">03</span><b>Поддержка 24/7</b><p>Отвечаем в чате и телеграме в любое время, если что-то пошло не так.</p></div>
+      <div class="why-card"><span class="why-num">04</span><b>Честные цены</b><p>Курс ниже, чем в официальном магазине, за счёт оптовых закупок UC.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ORDERS VIEW ===================== -->
+<div id="orders-view">
+  <div class="page-hero wrap">
+    <span class="eyebrow">Мои заказы</span>
+    <h2 style="font-family:'Orbitron',sans-serif; color:#fff; font-size:clamp(24px,3.6vw,36px); text-shadow:0 0 20px rgba(158,60,255,0.4);">История покупок</h2>
+  </div>
+  <section class="wrap section" style="padding-top:30px;">
+    <div class="order-filters">
+      <button class="of-btn active" data-filter="all">Все</button>
+      <button class="of-btn" data-filter="done">Выполненные</button>
+      <button class="of-btn" data-filter="process">В процессе</button>
+      <button class="of-btn" data-filter="error">Ошибка</button>
+    </div>
+    <div class="order-list">
+      <div class="order-row" data-status="done">
+        <div class="order-info"><b>660 UC — заказ #10482</b><span>15 июля, 21:04 · ID игрока 5820147931</span></div>
+        <div class="order-status status-done">Выполнен</div>
+      </div>
+      <div class="order-row" data-status="process">
+        <div class="order-info"><b>1800 UC — заказ #10483</b><span>16 июля, 09:12 · ID игрока 5820147931</span></div>
+        <div class="order-status status-process">В процессе</div>
+      </div>
+      <div class="order-row" data-status="error">
+        <div class="order-info"><b>Royal Pass Plus — заказ #10461</b><span>12 июля, 18:47 · ID игрока 5820147931</span></div>
+        <div class="order-status status-error">Ошибка оплаты</div>
+      </div>
+      <div class="order-row" data-status="done">
+        <div class="order-info"><b>Набор «Легенда» — заказ #10437</b><span>9 июля, 14:20 · ID игрока 5820147931</span></div>
+        <div class="order-status status-done">Выполнен</div>
+      </div>
+      <div class="order-row" data-status="done">
+        <div class="order-info"><b>325 UC — заказ #10402</b><span>3 июля, 11:35 · ID игрока 5820147931</span></div>
+        <div class="order-status status-done">Выполнен</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PROFILE VIEW ===================== -->
+<div id="profile-view">
+  <div class="page-hero wrap">
+    <span class="eyebrow">Профиль</span>
+    <h2 style="font-family:'Orbitron',sans-serif; color:#fff; font-size:clamp(24px,3.6vw,36px); text-shadow:0 0 20px rgba(158,60,255,0.4);">Ваш аккаунт</h2>
+  </div>
+  <section class="wrap section" style="padding-top:30px;">
+    <div class="profile-card">
+      <div class="profile-avatar" id="profile-avatar">N</div>
+      <h3 id="profile-name">Игрок</h3>
+      <div class="p-sub" id="profile-sub">На платформе с июля 2025</div>
+      <div class="profile-stats">
+        <div><b>9</b><span>заказов</span></div>
+        <div><b>5 316 ₽</b><span>потрачено</span></div>
+        <div><b>VIP 2</b><span>статус</span></div>
+      </div>
+      <div class="profile-field">
+        <label>Игровой ID PUBG MOBILE</label>
+        <input type="text" value="5820147931">
+      </div>
+      <div class="profile-field">
+        <label>Email для чеков</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <button class="modal-pay-btn">Сохранить изменения</button>
+      <div id="tg-fallback-note" style="display:none; margin-top:16px; font-size:12px; color:#8577a8;">Откройте магазин через Telegram-бота, чтобы профиль подтянулся автоматически.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== SUPPORT VIEW ===================== -->
+<div id="support-view">
+  <div class="page-hero wrap">
+    <span class="eyebrow">Поддержка</span>
+    <h2 style="font-family:'Orbitron',sans-serif; color:#fff; font-size:clamp(24px,3.6vw,36px); text-shadow:0 0 20px rgba(158,60,255,0.4);">Вопросы по заказам</h2>
+  </div>
+  <section class="wrap section" style="padding-top:30px;">
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><b>Сколько ждать зачисления UC после оплаты?</b><span class="faq-icon"></span></div>
+        <div class="faq-a">Обычно UC приходят на аккаунт за 2–5 минут после успешной оплаты. В редких случаях (нагрузка на сервера PUBG) зачисление может занять до 30 минут.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><b>Заказ висит «В процессе» больше часа — что делать?</b><span class="faq-icon"></span></div>
+        <div class="faq-a">Проверьте, что игровой ID указан верно. Если всё верно, напишите номер заказа в поддержку — мы проверим статус вручную и ускорим зачисление.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><b>Указал неверный игровой ID — можно исправить?</b><span class="faq-icon"></span></div>
+        <div class="faq-a">Если UC ещё не зачислены, напишите в поддержку с номером заказа и правильным ID — поменяем до отправки. После зачисления средства вернуть нельзя.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><b>Заказ получил статус «Ошибка» — вернутся ли деньги?</b><span class="faq-icon"></span></div>
+        <div class="faq-a">Да, при статусе «Ошибка» оплата автоматически возвращается на карту или счёт в течение 1–3 рабочих дней, либо мы предлагаем повторную отправку заказа.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><b>Промокод не применяется — в чём причина?</b><span class="faq-icon"></span></div>
+        <div class="faq-a">Проверьте регистр и срок действия промокода. Один промокод действует один раз на аккаунт. Если код должен работать, но не срабатывает — напишите в поддержку.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><b>Безопасно ли пополнять через сторонний сервис?</b><span class="faq-icon"></span></div>
+        <div class="faq-a">Мы используем официальные методы пополнения без доступа к паролю аккаунта — нужен только игровой ID, поэтому блокировка исключена.</div>
+      </div>
+    </div>
+
+    <div class="support-contact">
+      <p>Не нашли ответ на свой вопрос? Напишите нам — отвечаем в течение нескольких минут.</p>
+      <div class="support-links">
+        <a href="#" class="support-link">Написать в Telegram</a>
+        <a href="#" class="support-link ghost" id="open-chat-link">Онлайн-чат на сайте</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== LIVE CHAT WIDGET ===================== -->
+<button class="chat-toggle" id="chat-toggle">
+  <span class="chat-dot"></span>
+  <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-1 4.2 8.5 8.5 0 0 1-7.5 4.3 8.4 8.4 0 0 1-4.2-1L3 21l1.9-5.3a8.4 8.4 0 0 1-1-4.2 8.5 8.5 0 0 1 4.3-7.5 8.4 8.4 0 0 1 4.2-1 8.5 8.5 0 0 1 8.5 8.5z"/></svg>
+</button>
+
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <div class="chat-header-title">
+      <b>NEON UC Support</b>
+      <span>Онлайн</span>
+    </div>
+    <button class="chat-close" id="chat-close-btn">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Напишите сообщение...">
+    <button class="chat-send" id="chat-send-btn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ===================== PAYMENT MODAL ===================== -->
+<div class="modal-overlay" id="payment-modal">
+  <div class="modal-box">
+    <div class="modal-inner">
+      <button class="modal-close" id="modal-close-btn" type="button">✕</button>
+      <h3 id="pay-item-name">Товар</h3>
+      <div class="modal-item-price" id="pay-price">0 ₽</div>
+
+      <div class="modal-field">
+        <label>Ваш игровой ID (PUBG MOBILE)</label>
+        <input type="text" id="game-id-input" placeholder="Например, 5820147931">
+      </div>
+
+      <div class="modal-field">
+        <label>Промокод</label>
+        <div class="promo-hint">Действует промокод <b>NEON10</b> — скидка 10%</div>
+        <div class="promo-row">
+          <input type="text" id="promo-input" placeholder="Введите промокод">
+          <button class="promo-apply" id="promo-apply-btn" type="button">Применить</button>
+        </div>
+        <div class="promo-msg" id="promo-msg"></div>
+      </div>
+
+      <div class="modal-divider"></div>
+
+      <div class="modal-total">
+        <span>Итого к оплате</span>
+        <b id="pay-total">0 ₽</b>
+      </div>
+
+      <button class="modal-pay-btn" id="modal-pay-btn" type="button">Оплатить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BOTTOM NAV ===================== -->
+<nav class="bottom-nav">
+  <div class="bn-inner">
+    <button class="bn-item active" data-view="home">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      <span>Магазин</span>
+    </button>
+    <button class="bn-item" data-view="about">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.5" r="0.6" fill="#8577a8"/></svg>
+      <span>О нас</span>
+    </button>
+    <button class="bn-item" data-view="orders">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+      <span>Заказы</span>
+    </button>
+    <button class="bn-item" data-view="support">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-1 4.2 8.5 8.5 0 0 1-7.5 4.3 8.4 8.4 0 0 1-4.2-1L3 21l1.9-5.3a8.4 8.4 0 0 1-1-4.2 8.5 8.5 0 0 1 4.3-7.5 8.4 8.4 0 0 1 4.2-1 8.5 8.5 0 0 1 8.5 8.5z"/></svg>
+      <span>Поддержка</span>
+    </button>
+    <button class="bn-item" data-view="profile">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span>Профиль</span>
+    </button>
+  </div>
+</nav>
+
+<footer>
+  <div class="logo"><div class="logo-mark"></div>NEON <span>UC</span></div>
+  <p>NEON UC — независимый сервис пополнения игровой валюты PUBG MOBILE. Не является официальным партнёром Krafton/Tencent.</p>
+  <div class="foot-links">
+    <a href="#">Публичная оферта</a>
+    <a href="#">Политика конфиденциальности</a>
+    <a href="#">Поддержка</a>
+  </div>
+</footer>
+
+<script>
+  const tiles = document.querySelectorAll('.div-tile');
+  const panels = document.querySelectorAll('.tab-panel');
+  const homeView = document.getElementById('home-view');
+  const shopView = document.getElementById('shop-view');
+  const backBtn = document.getElementById('back-home');
+
+  // top-level views controlled by bottom nav
+  const views = {
+    home: homeView,
+    shop: shopView,
+    about: document.getElementById('about-view'),
+    orders: document.getElementById('orders-view'),
+    profile: document.getElementById('profile-view'),
+    support: document.getElementById('support-view')
+  };
+  const bnItems = document.querySelectorAll('.bn-item');
+
+  function showView(name){
+    Object.keys(views).forEach(key => {
+      const el = views[key];
+      if(!el) return;
+      if(key === 'home'){
+        el.classList.toggle('hidden', key !== name);
+      } else {
+        el.classList.toggle('active', key === name);
+      }
+    });
+    bnItems.forEach(b => b.classList.toggle('active', b.dataset.view === name || (name==='shop' && b.dataset.view==='home')));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  bnItems.forEach(btn => {
+    btn.addEventListener('click', () => showView(btn.dataset.view));
+  });
+
+  tiles.forEach(tile => {
+    tile.addEventListener('click', () => {
+      tiles.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tile.classList.add('active');
+      document.getElementById('tab-' + tile.dataset.tab).classList.add('active');
+      showView('shop');
+    });
+  });
+
+  backBtn.addEventListener('click', () => showView('home'));
+
+  function openShop(){
+    tiles.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    document.querySelector('.div-tile[data-tab="uc"]').classList.add('active');
+    document.getElementById('tab-uc').classList.add('active');
+    showView('shop');
+  }
+  document.getElementById('nav-packages').addEventListener('click', e => { e.preventDefault(); openShop(); });
+  document.getElementById('nav-cta-btn').addEventListener('click', e => { e.preventDefault(); openShop(); });
+  document.getElementById('nav-about').addEventListener('click', e => { e.preventDefault(); showView('about'); });
+  document.getElementById('hero-buy-btn').addEventListener('click', e => { e.preventDefault(); openShop(); });
+
+  // ---------- FAQ ACCORDION ----------
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ---------- ORDERS FILTER ----------
+  const ofBtns = document.querySelectorAll('.of-btn');
+  const orderRows = document.querySelectorAll('.order-row');
+  ofBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      ofBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      orderRows.forEach(row => {
+        row.classList.toggle('hidden', filter !== 'all' && row.dataset.status !== filter);
+      });
+    });
+  });
+
+  // ---------- PAYMENT MODAL ----------
+  const modal = document.getElementById('payment-modal');
+  const payItemName = document.getElementById('pay-item-name');
+  const payPrice = document.getElementById('pay-price');
+  const payTotal = document.getElementById('pay-total');
+  const promoInput = document.getElementById('promo-input');
+  const promoMsg = document.getElementById('promo-msg');
+  const gameIdInput = document.getElementById('game-id-input');
+  const VALID_PROMOS = ['NEON10'];
+  let currentPrice = 0;
+  let modalOpenedAt = 0;
+
+  function openPayment(btn, evt){
+    if(evt){ evt.preventDefault(); evt.stopPropagation(); }
+    currentPrice = parseInt(btn.dataset.price, 10) || 0;
+    payItemName.textContent = btn.dataset.name || 'Товар';
+    payPrice.textContent = currentPrice.toLocaleString('ru-RU') + ' ₽';
+    payTotal.innerHTML = currentPrice.toLocaleString('ru-RU') + ' ₽';
+    promoInput.value = '';
+    promoMsg.textContent = '';
+    gameIdInput.value = '';
+    modal.classList.add('active');
+    modalOpenedAt = Date.now();
+  }
+
+  function closePayment(){ modal.classList.remove('active'); }
+
+  document.getElementById('modal-close-btn').addEventListener('click', closePayment);
+  modal.addEventListener('click', e => {
+    // guard against the mobile "ghost click" that fires ~300ms after
+    // the real tap and can land on the overlay, instantly closing it
+    if(e.target === modal && Date.now() - modalOpenedAt > 350){
+      closePayment();
+    }
+  });
+
+  document.getElementById('promo-apply-btn').addEventListener('click', () => {
+    const code = promoInput.value.trim().toUpperCase();
+    if(!code){
+      promoMsg.textContent = 'Введите промокод';
+      promoMsg.style.color = '#ff8fa8';
+      return;
+    }
+    if(VALID_PROMOS.includes(code)){
+      const discounted = Math.round(currentPrice * 0.9);
+      payTotal.innerHTML = discounted.toLocaleString('ru-RU') + ' ₽ <s>' + currentPrice.toLocaleString('ru-RU') + ' ₽</s>';
+      promoMsg.textContent = 'Промокод применён: скидка 10%';
+      promoMsg.style.color = '#3fffb0';
+    } else {
+      payTotal.innerHTML = currentPrice.toLocaleString('ru-RU') + ' ₽';
+      promoMsg.textContent = 'Промокод не найден';
+      promoMsg.style.color = '#ff5e7a';
+    }
+  });
+
+  document.getElementById('modal-pay-btn').addEventListener('click', () => {
+    const id = gameIdInput.value.trim();
+    if(!id){
+      gameIdInput.style.borderColor = '#ff5e7a';
+      gameIdInput.focus();
+      return;
+    }
+    gameIdInput.style.borderColor = '';
+    closePayment();
+    alert('Заказ создан! UC будут зачислены на ID ' + id + ' в течение 5 минут.');
+  });
+
+  // ---------- LIVE CHAT ----------
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatPanel = document.getElementById('chat-panel');
+  const chatMessages = document.getElementById('chat-messages');
+  const chatInput = document.getElementById('chat-input');
+  const chatSendBtn = document.getElementById('chat-send-btn');
+  const chatCloseBtn = document.getElementById('chat-close-btn');
+  let chatStarted = false;
+
+  function addChatMsg(text, who){
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function botReply(userText){
+    const t = userText.toLowerCase();
+    if(t.includes('промо') || t.includes('код')){
+      return 'Сейчас действует промокод NEON10 — скидка 10% на любой заказ. Введите его в поле промокода на экране оплаты.';
+    }
+    if(t.includes('процесс') || (t.includes('заказ') && (t.includes('долго') || t.includes('жду') || t.includes('где')))){
+      return 'Если заказ висит в статусе «В процессе» дольше 30 минут — пришлите номер заказа, проверю вручную и ускорю зачисление.';
+    }
+    if(t.includes('айди') || t.includes(' id') || t.startsWith('id')){
+      return 'Игровой ID указан в профиле персонажа в PUBG Mobile — обычно это 10-значное число под ником.';
+    }
+    if(t.includes('возврат') || t.includes('деньги') || t.includes('ошибк')){
+      return 'При статусе «Ошибка» деньги возвращаются автоматически в течение 1–3 рабочих дней, либо мы отправляем заказ повторно — как вам удобнее.';
+    }
+    if(t.includes('привет') || t.includes('здравств')){
+      return 'Привет! Чем можем помочь — вопрос по заказу, оплате или промокоду?';
+    }
+    if(t.includes('спасибо')){
+      return 'Пожалуйста! Если появятся ещё вопросы — я на связи.';
+    }
+    return 'Принял, спасибо! Уточню детали и отвечу через пару минут — если срочно, укажите номер заказа и игровой ID.';
+  }
+
+  function openChat(){
+    chatPanel.classList.add('active');
+    if(!chatStarted){
+      chatStarted = true;
+      addChatMsg('Здравствуйте! Я на связи — спрашивайте о заказе, промокоде или сроках зачисления UC.', 'bot');
+    }
+    chatInput.focus();
+  }
+  function closeChat(){ chatPanel.classList.remove('active'); }
+
+  chatToggle.addEventListener('click', () => {
+    chatPanel.classList.contains('active') ? closeChat() : openChat();
+  });
+  chatCloseBtn.addEventListener('click', closeChat);
+
+  function sendChatMessage(){
+    const text = chatInput.value.trim();
+    if(!text) return;
+    addChatMsg(text, 'user');
+    chatInput.value = '';
+    const typingEl = document.createElement('div');
+    typingEl.className = 'chat-typing';
+    typingEl.textContent = 'Оператор печатает…';
+    chatMessages.appendChild(typingEl);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    setTimeout(() => {
+      typingEl.remove();
+      addChatMsg(botReply(text), 'bot');
+    }, 650 + Math.random() * 600);
+  }
+  chatSendBtn.addEventListener('click', sendChatMessage);
+  chatInput.addEventListener('keydown', e => { if(e.key === 'Enter') sendChatMessage(); });
+
+  const openChatLink = document.getElementById('open-chat-link');
+  if(openChatLink){
+    openChatLink.addEventListener('click', e => { e.preventDefault(); openChat(); });
+  }
+
+  // ---------- TELEGRAM MINI APP PROFILE ----------
+  (function initTelegramProfile(){
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if(tg){
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if(user){
+        const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ') || user.username || 'Игрок';
+        document.getElementById('profile-name').textContent = fullName;
+        document.getElementById('profile-sub').textContent = user.username ? '@' + user.username : 'Telegram ID ' + user.id;
+        const avatarEl = document.getElementById('profile-avatar');
+        if(user.photo_url){
+          avatarEl.innerHTML = '<img src="' + user.photo_url + '" alt="' + fullName + '">';
+        } else {
+          avatarEl.textContent = fullName.charAt(0).toUpperCase();
+        }
+      }
+    } else {
+      const note = document.getElementById('tg-fallback-note');
+      if(note) note.style.display = 'block';
+    }
+  })();
+</script>
+
+</body>
+</html>
